@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121114">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kelimo Panel">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Kelimo Paneli</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0e11;--card:#18171b;--card2:#1d1c21;--line:rgba(242,240,244,.08);--ink:#f2f0f4;--mute:#a9a4b1;--faint:#6f6a78;--acc:#e3c78e;--acc2:rgba(227,199,142,.14);--good:#8fd4a8;--bad:#ff9a9a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(56px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:32px;height:32px;border-radius:9px}
+.brand b{font-size:17px;font-weight:600}.brand span{color:var(--faint);font-size:12px;display:block;line-height:1.2}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{background:transparent;color:var(--mute);border:0;min-height:32px;padding:0 12px;border-radius:7px;font-weight:500}
+.seg button.on{background:var(--card2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.icon{background:var(--card);border:1px solid var(--line);color:var(--mute);min-height:40px;padding:0 12px;border-radius:10px;font-weight:500;cursor:pointer}
+.icon:hover{color:var(--ink)}
+h2{font-size:13px;font-weight:500;color:var(--mute);margin:32px 0 12px;display:flex;align-items:center;gap:8px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card.hero{background:linear-gradient(160deg,#211e1a,#18171b 70%);border-color:rgba(227,199,142,.22)}
+.card.hero .v{color:var(--acc)}
+.k{color:var(--mute);font-size:12.5px}.v{font-size:30px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:6px;line-height:1.15}
+.s{color:var(--faint);font-size:12px;margin-top:6px}
+.wide{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.chartHead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute)}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+#chart{position:relative}#chart svg{display:block;overflow:visible}
+svg text{fill:var(--faint);font:11px Inter,system-ui}
+.tip{position:absolute;top:0;pointer-events:none;background:#232127;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;white-space:nowrap;transform:translateX(-50%);opacity:0;transition:opacity .15s}
+.tip b{display:block;font-weight:500;margin-bottom:2px}.tip span{display:flex;justify-content:space-between;gap:14px;color:var(--mute)}.tip span em{font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums}
+.ret{margin-top:16px}.ret div:first-child{display:flex;justify-content:space-between}.ret em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink)}
+.bar{height:6px;background:rgba(242,240,244,.06);border-radius:3px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:3px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.list{margin:10px 0 0;padding:0;list-style:none}.list li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.list li:last-child{border:0}
+.list .n{color:var(--faint);font-size:12px;font-variant-numeric:tabular-nums}.list .c{color:var(--mute);font-variant-numeric:tabular-nums}
+.list .sub{grid-column:2/4;height:3px;background:rgba(242,240,244,.05);border-radius:2px;margin-top:-4px}.list .sub i{display:block;height:100%;background:var(--faint);border-radius:2px}
+.list li.title{display:block;color:var(--faint);font-size:12px;padding:14px 0 4px;border:0}
+.note{color:var(--faint);font-size:12.5px}
+/* giriş */
+#login{min-height:calc(100vh - 120px);display:grid;place-items:center}
+.loginCard{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+.loginCard img{width:48px;height:48px;border-radius:13px}.loginCard h1{font-size:22px;font-weight:600;margin:16px 0 4px}.loginCard p{color:var(--mute);margin:0 0 20px}
+form{display:grid;gap:10px}
+input{font:inherit;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px 14px;min-height:48px;outline:none}
+input:focus{border-color:rgba(227,199,142,.5)}
+.primary{font:inherit;background:var(--ink);color:#121114;font-weight:600;cursor:pointer;border:0;border-radius:12px;min-height:48px;margin-top:4px}
+.primary:disabled{opacity:.6}
+.err{color:var(--bad);font-size:13px;min-height:1em}
+.skel .v{color:transparent;background:rgba(242,240,244,.06);border-radius:6px;width:60%}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.wrap{padding-left:14px;padding-right:14px}.v{font-size:26px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="login" hidden>
+    <div class="loginCard">
+      <img src="icon-192.png" alt="">
+      <h1>Kelimo Panel</h1>
+      <p>Admin hesabınla giriş yap.</p>
+      <form id="f">
+        <p class="note" hidden>Supabase proje bilgisi</p>
+        <input id="url" placeholder="https://xxxx.supabase.co" autocomplete="off" required>
+        <input id="key" placeholder="Publishable key" autocomplete="off" required>
+        <input id="email" type="email" placeholder="E-posta" autocomplete="username" required>
+        <input id="pass" type="password" placeholder="Şifre" autocomplete="current-password" required>
+        <button class="primary" id="go">Giriş yap</button>
+        <div class="err" id="err"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="top">
+      <div class="brand"><img src="icon-192.png" alt=""><div><b>Kelimo Panel</b><span id="meta"></span></div></div>
+      <div class="tools">
+        <div class="seg" id="days" role="tablist" aria-label="Dönem">
+          <button data-d="7">7 gün</button><button data-d="30" class="on">30 gün</button><button data-d="90">90 gün</button>
+        </div>
+        <button class="icon" id="refresh" title="Yenile">Yenile</button>
+        <button class="icon" id="logout">Çıkış</button>
+      </div>
+    </div>
+
+    <h2>Para</h2>
+    <div class="grid" id="money"></div>
+
+    <h2>Kullanıcılar</h2>
+    <div class="grid" id="users"></div>
+
+    <h2>Günlük</h2>
+    <div class="wide">
+      <div class="card">
+        <div class="chartHead"><div class="k">Günlük hareket</div>
+          <div class="legend"><span><i style="background:var(--acc)"></i>Aktif</span><span><i style="background:#8a8494"></i>Yeni hesap</span><span><i style="background:var(--good)"></i>Satın alma</span></div></div>
+        <div id="chart"></div>
+      </div>
+      <div class="card"><div class="k">Geri dönüş oranı</div><div class="s">Hesap açtıktan sonra uygulamaya dönenler</div><div id="ret"></div></div>
+    </div>
+
+    <h2>Öğrenme ve kalite</h2>
+    <div class="wide">
+      <div class="card"><div class="k">En zor kelimeler</div><div class="s">Son 30 günde en çok "tekrar" denenler</div><ul class="list" id="hard"></ul></div>
+      <div class="card"><div class="k">Sorunlar</div><div class="s">Son 7 gün</div><ul class="list" id="qual"></ul></div>
+    </div>
+    <p class="note" style="margin-top:28px">Gelir tutarı RevenueCat panelinde (Charts), indirme sayısı App Store Connect'te görünür. Bu sayfa hesap açan kullanıcıları sayar.</p>
+  </section>
+</div>
+
+<script src="words.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => n == null ? '–' : Number(n).toLocaleString('tr-TR');
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+let sb = null;
+
+function card(k, v, s, hero) { return `<div class="card${hero ? ' hero' : ''}"><div class="k">${k}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`; }
+let DAYS = 30;
+function esc(t) { return String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+function chart(daily) {
+  const box = $('chart'), W = Math.max(320, box.clientWidth || 640), H = 220, L = 28, R = 8, T = 10, B = 24, n = daily.length;
+  const max = Math.max(1, ...daily.map((d) => Math.max(d.active, d.signups, d.purchases)));
+  const x = (i) => L + (i * (W - L - R)) / Math.max(1, n - 1), y = (v) => H - B - (v / max) * (H - T - B);
+  const path = (key) => daily.map((d, i) => { const px = x(i), py = y(d[key]); if (!i) return `M${px},${py}`; const qx = x(i - 1), qy = y(daily[i - 1][key]), cx = (qx + px) / 2; return `C${cx},${qy} ${cx},${py} ${px},${py}`; }).join('');
+  const grid = [0, .5, 1].map((t) => `<line x1="${L}" x2="${W - R}" y1="${y(max * t)}" y2="${y(max * t)}" stroke="rgba(242,240,244,.07)"/><text x="0" y="${y(max * t) + 4}">${Math.round(max * t)}</text>`).join('');
+  const lab = (i) => daily[i].day.slice(5).split('-').reverse().join('.');
+  const labels = [0, Math.floor((n - 1) / 2), n - 1].map((i, k) => `<text x="${x(i)}" y="${H - 4}" text-anchor="${['start', 'middle', 'end'][k]}">${lab(i)}</text>`).join('');
+  const a = path('active');
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Günlük aktif kullanıcı, yeni hesap ve satın alma">
+    <defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e3c78e" stop-opacity=".28"/><stop offset="1" stop-color="#e3c78e" stop-opacity="0"/></linearGradient></defs>
+    ${grid}<path d="${a}L${x(n - 1)},${y(0)}L${x(0)},${y(0)}Z" fill="url(#ga)"/>
+    <path d="${path('signups')}" fill="none" stroke="#8a8494" stroke-width="1.5"/><path d="${path('purchases')}" fill="none" stroke="var(--good)" stroke-width="1.5"/>
+    <path d="${a}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round"/>${labels}
+    <line id="cl" y1="${T}" y2="${H - B}" stroke="rgba(242,240,244,.25)" stroke-dasharray="3 3" opacity="0"/><circle id="cd" r="4.5" fill="var(--acc)" stroke="#0f0e11" stroke-width="2" opacity="0"/></svg><div class="tip" id="tip"></div>`;
+  const svg = box.querySelector('svg'), tip = $('tip'), cl = $('cl'), cd = $('cd');
+  const move = (ev) => {
+    const r = svg.getBoundingClientRect(), mx = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) * (W / r.width);
+    const i = Math.max(0, Math.min(n - 1, Math.round(((mx - L) / (W - L - R)) * (n - 1)))), d = daily[i], px = x(i);
+    cl.setAttribute('x1', px); cl.setAttribute('x2', px); cl.setAttribute('opacity', 1); cd.setAttribute('cx', px); cd.setAttribute('cy', y(d.active)); cd.setAttribute('opacity', 1);
+    tip.innerHTML = `<b>${new Date(d.day).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })}</b><span>Aktif <em>${fmt(d.active)}</em></span><span>Yeni hesap <em>${fmt(d.signups)}</em></span><span>Satın alma <em>${fmt(d.purchases)}</em></span>`;
+    tip.style.left = Math.max(70, Math.min(r.width - 70, px * (r.width / W))) + 'px'; tip.style.opacity = 1;
+  };
+  const leave = () => { tip.style.opacity = 0; cl.setAttribute('opacity', 0); cd.setAttribute('opacity', 0); };
+  svg.addEventListener('mousemove', move); svg.addEventListener('touchmove', move, { passive: true }); svg.addEventListener('mouseleave', leave); svg.addEventListener('touchend', leave);
+}
+let LAST = null;
+window.addEventListener('resize', () => { if (LAST) chart(LAST); });
+
+function render(s, days) {
+  const b = s.billing || {}, p = s.premium, u = s.users;
+  const buys = (b.INITIAL_PURCHASE || 0) + (b.NON_RENEWING_PURCHASE || 0);
+  $('money').innerHTML =
+    card('Yeni satın alma', fmt(buys), `son ${days} gün · ömür boyu ${fmt(b.NON_RENEWING_PURCHASE || 0)}`, true) +
+    card('Yenileme', fmt(b.RENEWAL || 0), `son ${days} gün`) +
+    card('Aktif Premium', fmt(p.active), `ömür boyu ${fmt(p.lifetime)} · davet ödülü ${fmt(p.invite_reward_active)}`) +
+    card('İptal / iade', `${fmt(b.CANCELLATION || 0)} / ${fmt(b.REFUND || 0)}`, `son ${days} gün`);
+  const conv = u.total ? Math.round((100 * p.active) / u.total) : 0;
+  $('users').innerHTML =
+    card('Toplam hesap', fmt(u.total), `son 7 gün +${fmt(u.new_7d)} · son 30 gün +${fmt(u.new_30d)}`) +
+    card('Bugün aktif', fmt(u.active_1d), `7 gün ${fmt(u.active_7d)} · 30 gün ${fmt(u.active_30d)}`) +
+    card('Premium oranı', `%${conv}`, 'aktif Premium / toplam hesap') +
+    card('Bildirim açık', fmt(u.notify_on), `arkadaş çifti ${fmt(u.friends_pairs)} · davet kodu ${fmt(p.invite_codes_used)}`);
+  LAST = s.daily; chart(s.daily);
+  const r = s.retention || {};
+  $('ret').innerHTML = [['1. gün', r.d1], ['7. gün', r.d7], ['30. gün', r.d30]].map(([k, v]) =>
+    `<div class="ret"><div><span>${k}</span><em>${v == null ? 'veri yok' : '%' + v}</em></div><div class="bar"><i style="width:${v || 0}%"></i></div></div>`).join('');
+  const hard = s.learning.hardest, top = Math.max(1, ...hard.map((h) => h.again));
+  $('hard').innerHTML = hard.length ? hard.map((h, i) => `<li><span class="n">${i + 1}</span><span>${esc(window.WORDS?.[h.word_id] ?? h.word_id)}</span><span class="c">${h.again}</span><span class="sub"><i style="width:${(100 * h.again) / top}%"></i></span></li>`).join('')
+    : '<li><span></span><span class="c">Henüz veri yok</span><span></span></li>';
+  const q = s.quality;
+  const row = (t, c) => `<li><span></span><span>${t}</span><span class="c">${c}</span></li>`;
+  $('qual').innerHTML = `<li class="title">Uygulama hataları · ${fmt(q.errors_7d)}</li>` + (q.top_errors.map((e) => row(esc(e.message), e.n)).join('') || row('Hata yok', '')) +
+    `<li class="title">Kelime bildirimleri · ${fmt(q.word_reports_7d)}</li>` + (q.top_reported.map((w) => row(esc(window.WORDS?.[w.word_id] ?? w.word_id), w.n)).join('') || row('Bildirim yok', ''));
+  $('meta').textContent = `Güncellendi ${new Date(s.generated_at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}`;
+}
+
+async function load() {
+  const days = DAYS;
+  if (!sb) return render(sample(days), days);
+  const { data, error } = await sb.rpc('admin_stats', { days });
+  if (error) { $('meta').textContent = error.message.includes('not admin') ? 'Bu hesap admin değil.' : 'Hata: ' + error.message; return; }
+  render(data, days);
+}
+
+// Örnek veri: ?demo ile açılınca (sunucu olmadan görünümü görmek için)
+function sample(days) {
+  const daily = Array.from({ length: days }, (_, i) => {
+    const d = new Date(Date.now() - (days - 1 - i) * 864e5), t = i / days;
+    return { day: d.toISOString().slice(0, 10), signups: Math.round(8 + 10 * t + 4 * Math.sin(i)), active: Math.round(40 + 90 * t + 12 * Math.sin(i / 2)), purchases: Math.round(1 + 3 * t + (i % 5 === 0 ? 2 : 0)), reviews: 0 };
+  });
+  return { generated_at: new Date().toISOString(),
+    users: { total: 412, new_7d: 96, new_30d: 318, active_1d: 128, active_7d: 241, active_30d: 357, notify_on: 233, friends_pairs: 41 },
+    retention: { d1: 46, d7: 24, d30: 11 },
+    premium: { active: 37, lifetime: 6, invite_reward_active: 4, invite_codes_used: 19 },
+    billing: { INITIAL_PURCHASE: 33, NON_RENEWING_PURCHASE: 6, RENEWAL: 9, CANCELLATION: 5, REFUND: 1 },
+    daily, learning: { hardest: [{ word_id: 'reluctant', again: 41 }, { word_id: 'thorough', again: 37 }, { word_id: 'eventually', again: 30 }, { word_id: 'sensible', again: 26 }, { word_id: 'actually', again: 22 }] },
+    quality: { errors_7d: 3, top_errors: [{ message: 'Network request failed', n: 2 }], word_reports_7d: 4, top_reported: [{ word_id: 'wasted', n: 2 }] } };
+}
+
+function showApp() {
+  $('login').hidden = true; $('app').hidden = false; load();
+  // Sayfa açıkken dakikada bir kendiliğinden yenilenir; sekmeye geri dönünce de hemen yenilenir
+  setInterval(() => { if (!document.hidden) load(); }, 60_000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+}
+$('days').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; DAYS = Number(b.dataset.d); [...$('days').children].forEach((x) => x.classList.toggle('on', x === b)); load(); };
+$('refresh').onclick = load;
+$('logout').onclick = async () => { await sb?.auth.signOut(); location.reload(); };
+$('f').onsubmit = async (e) => {
+  e.preventDefault(); $('err').textContent = ''; $('go').disabled = true; $('go').textContent = 'Giriş yapılıyor…';
+  store.set('kp_url', $('url').value.trim()); store.set('kp_key', $('key').value.trim());
+  sb = supabase.createClient($('url').value.trim(), $('key').value.trim());
+  const { error } = await sb.auth.signInWithPassword({ email: $('email').value, password: $('pass').value });
+  $('go').disabled = false; $('go').textContent = 'Giriş yap';
+  if (error) { $('err').textContent = error.message.includes('Invalid login') ? 'E-posta ya da şifre yanlış.' : 'Giriş olmadı: ' + error.message; sb = null; return; }
+  showApp();
+};
+
+(async () => {
+  if (new URLSearchParams(location.search).has('demo')) { $('meta').textContent = 'Örnek veri'; showApp(); return; }
+  const url = store.get('kp_url') || 'https://ycftjerurdihdapzlwrz.supabase.co', key = store.get('kp_key') || 'sb_publishable_Jcx6cxpwYz2E2DE0-ZG50w_WVfn1Vdd';
+  $('url').value = url; $('key').value = key;
+  // Proje bilgisi hazır: yalnız e-posta ve şifre sorulur
+  $('url').hidden = true; $('key').hidden = true;
+  if (window.supabase) {
+    sb = supabase.createClient(url, key);
+    const { data } = await sb.auth.getSession();
+    if (data.session) return showApp();
+  }
+  $('login').hidden = false;
+})();
+</script>
+</body>
+</html>
