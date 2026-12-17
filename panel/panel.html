@@ -99,6 +99,10 @@ input:focus{border-color:rgba(227,199,142,.5)}
     <h2>Para</h2>
     <div class="grid" id="money"></div>
 
+    <h2>Satış hunisi</h2>
+    <div class="grid" id="funnel"></div>
+    <div class="card" id="plans" style="margin-top:12px"></div>
+
     <h2>Kullanıcılar</h2>
     <div class="grid" id="users"></div>
 
@@ -162,20 +166,39 @@ function chart(daily) {
 let LAST = null;
 window.addEventListener('resize', () => { if (LAST) chart(LAST); });
 
+// Ürün kimliğinden okunur ad (App Store / Play ürün kimlikleri)
+const planName = (id) => /winback|indirim/i.test(id) ? 'Yıllık (indirimli teklif)' : /annual|year|yillik/i.test(id) ? 'Yıllık' : /month|aylik/i.test(id) ? 'Aylık' : /life|omur/i.test(id) ? 'Ömür boyu' : id;
+
+function renderFunnel(f, days) {
+  if (!f) { $('funnel').innerHTML = card('Satış hunisi', '—', 'Supabase\'de 0012_funnel.sql çalıştırılınca görünür'); $('plans').hidden = true; return; }
+  $('funnel').innerHTML =
+    card('Denemeye başlayan', fmt(f.trials_started), `son ${days} gün · şu an denemede ${fmt(f.trials_active)}`) +
+    card('Denemesi biten', fmt(f.trials_ended), `son ${days} gün`) +
+    card('Satın alan', fmt(f.purchases), `son ${days} gün · yenileme ${fmt(f.renewals)}`) +
+    card('Dönüşüm', f.conversion == null ? 'veri yok' : '%' + f.conversion, 'satın alan / denemesi biten', true);
+  const rows = Object.entries(f.by_product || {}).map(([k, n]) => [planName(k), n]).sort((a, b) => b[1] - a[1]);
+  const top = Math.max(1, ...rows.map((x) => x[1]));
+  $('plans').hidden = false;
+  $('plans').innerHTML = '<div class="k">Aktif Premium · plana göre</div>' + (rows.length
+    ? rows.map(([k, n]) => `<div class="ret"><div><span>${esc(k)}</span><em>${fmt(n)}</em></div><div class="bar"><i style="width:${(100 * n) / top}%"></i></div></div>`).join('')
+    : '<div class="s" style="margin-top:8px">Henüz satın alma yok</div>') +
+    '<div class="s" style="margin-top:12px">İndirme sayısı App Store Connect ve Google Play Console\'da görünür.</div>';
+}
+
 function render(s, days) {
   const b = s.billing || {}, p = s.premium, u = s.users;
   const buys = (b.INITIAL_PURCHASE || 0) + (b.NON_RENEWING_PURCHASE || 0);
   $('money').innerHTML =
     card('Yeni satın alma', fmt(buys), `son ${days} gün · ömür boyu ${fmt(b.NON_RENEWING_PURCHASE || 0)}`, true) +
     card('Yenileme', fmt(b.RENEWAL || 0), `son ${days} gün`) +
-    card('Aktif Premium', fmt(p.active), `ömür boyu ${fmt(p.lifetime)} · davet ödülü ${fmt(p.invite_reward_active)}`) +
+    card('Aktif Premium', fmt(p.active), `ömür boyu ${fmt(p.lifetime)}`) +
     card('İptal / iade', `${fmt(b.CANCELLATION || 0)} / ${fmt(b.REFUND || 0)}`, `son ${days} gün`);
   const conv = u.total ? Math.round((100 * p.active) / u.total) : 0;
   $('users').innerHTML =
     card('Toplam hesap', fmt(u.total), `son 7 gün +${fmt(u.new_7d)} · son 30 gün +${fmt(u.new_30d)}`) +
     card('Bugün aktif', fmt(u.active_1d), `7 gün ${fmt(u.active_7d)} · 30 gün ${fmt(u.active_30d)}`) +
     card('Premium oranı', `%${conv}`, 'aktif Premium / toplam hesap') +
-    card('Bildirim açık', fmt(u.notify_on), `arkadaş çifti ${fmt(u.friends_pairs)} · davet kodu ${fmt(p.invite_codes_used)}`);
+    card('Bildirim açık', fmt(u.notify_on), 'günlük hatırlatma');
   LAST = s.daily; chart(s.daily);
   const r = s.retention || {};
   $('ret').innerHTML = [['1. gün', r.d1], ['7. gün', r.d7], ['30. gün', r.d30]].map(([k, v]) =>
@@ -192,10 +215,16 @@ function render(s, days) {
 
 async function load() {
   const days = DAYS;
-  if (!sb) return render(sample(days), days);
-  const { data, error } = await sb.rpc('admin_stats', { days });
+  if (!sb) { render(sample(days), days); renderFunnel(sampleFunnel(), days); return; }
+  const [{ data, error }, fu] = await Promise.all([sb.rpc('admin_stats', { days }), sb.rpc('admin_funnel', { days })]);
   if (error) { $('meta').textContent = error.message.includes('not admin') ? 'Bu hesap admin değil.' : 'Hata: ' + error.message; return; }
   render(data, days);
+  renderFunnel(fu.error ? null : fu.data, days);
+}
+
+function sampleFunnel() {
+  return { trials_started: 640, trials_active: 151, trials_ended: 489, purchases: 39, conversion: 8.0, renewals: 9, cancellations: 5,
+    by_product: { kelimo_annual: 21, kelimo_monthly: 9, kelimo_lifetime: 6, kelimo_annual_winback: 4 } };
 }
 
 // Örnek veri: ?demo ile açılınca (sunucu olmadan görünümü görmek için)
