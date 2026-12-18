@@ -175,7 +175,7 @@ function renderFunnel(f, days) {
     card('Denemeye başlayan', fmt(f.trials_started), `son ${days} gün · şu an denemede ${fmt(f.trials_active)}`) +
     card('Denemesi biten', fmt(f.trials_ended), `son ${days} gün`) +
     card('Satın alan', fmt(f.purchases), `son ${days} gün · yenileme ${fmt(f.renewals)}`) +
-    card('Dönüşüm', f.conversion == null ? 'veri yok' : '%' + f.conversion, 'satın alan / denemesi biten', true);
+    card('Dönüşüm', f.conversion == null ? 'veri yok' : '%' + f.conversion, 'ücretliye geçen / denemesi biten', true);
   const rows = Object.entries(f.by_product || {}).map(([k, n]) => [planName(k), n]).sort((a, b) => b[1] - a[1]);
   const top = Math.max(1, ...rows.map((x) => x[1]));
   $('plans').hidden = false;
