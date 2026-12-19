@@ -3,277 +3,608 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#121114">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kelimo Panel">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <title>Kelimo Paneli</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0f0e11;--card:#18171b;--card2:#1d1c21;--line:rgba(242,240,244,.08);--ink:#f2f0f4;--mute:#a9a4b1;--faint:#6f6a78;--acc:#e3c78e;--acc2:rgba(227,199,142,.14);--good:#8fd4a8;--bad:#ff9a9a}
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f7,#0d0f13);--card:light-dark(#fff,#161920);--ink:light-dark(#111418,#e9ebef);--mute:light-dark(#5a6170,#9ba2ae);
+--line:light-dark(rgba(17,20,24,.10),rgba(255,255,255,.09));--grid:light-dark(rgba(17,20,24,.07),rgba(255,255,255,.07));
+--acc:light-dark(#2563eb,#6d9cff);--acc-soft:light-dark(rgba(37,99,235,.10),rgba(109,156,255,.14));--on-acc:light-dark(#fff,#0d0f13);--prev:light-dark(#9aa1ad,#5d6470);
+--good:light-dark(#15803d,#4ade80);--warn:light-dark(#b45309,#fbbf24);--serious:light-dark(#c2410c,#fb923c);--crit:light-dark(#b91c1c,#f87171);
+--skel:light-dark(#e9ebef,#20242c);--shadow:light-dark(0 1px 2px rgba(17,20,24,.06),none)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1180px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(56px + env(safe-area-inset-bottom))}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
-.brand{display:flex;align-items:center;gap:10px}.brand img{width:32px;height:32px;border-radius:9px}
-.brand b{font-size:17px;font-weight:600}.brand span{color:var(--faint);font-size:12px;display:block;line-height:1.2}
-.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
-.seg button{background:transparent;color:var(--mute);border:0;min-height:32px;padding:0 12px;border-radius:7px;font-weight:500}
-.seg button.on{background:var(--card2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
-.icon{background:var(--card);border:1px solid var(--line);color:var(--mute);min-height:40px;padding:0 12px;border-radius:10px;font-weight:500;cursor:pointer}
-.icon:hover{color:var(--ink)}
-h2{font-size:13px;font-weight:500;color:var(--mute);margin:32px 0 12px;display:flex;align-items:center;gap:8px}
-h2::after{content:"";flex:1;height:1px;background:var(--line)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.card.hero{background:linear-gradient(160deg,#211e1a,#18171b 70%);border-color:rgba(227,199,142,.22)}
-.card.hero .v{color:var(--acc)}
-.k{color:var(--mute);font-size:12.5px}.v{font-size:30px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:6px;line-height:1.15}
-.s{color:var(--faint);font-size:12px;margin-top:6px}
-.wide{display:grid;grid-template-columns:2fr 1fr;gap:12px}
-.chartHead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.legend{display:flex;gap:14px;font-size:12px;color:var(--mute)}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-#chart{position:relative}#chart svg{display:block;overflow:visible}
-svg text{fill:var(--faint);font:11px Inter,system-ui}
-.tip{position:absolute;top:0;pointer-events:none;background:#232127;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;white-space:nowrap;transform:translateX(-50%);opacity:0;transition:opacity .15s}
-.tip b{display:block;font-weight:500;margin-bottom:2px}.tip span{display:flex;justify-content:space-between;gap:14px;color:var(--mute)}.tip span em{font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums}
-.ret{margin-top:16px}.ret div:first-child{display:flex;justify-content:space-between}.ret em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink)}
-.bar{height:6px;background:rgba(242,240,244,.06);border-radius:3px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:3px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
-.list{margin:10px 0 0;padding:0;list-style:none}.list li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.list li:last-child{border:0}
-.list .n{color:var(--faint);font-size:12px;font-variant-numeric:tabular-nums}.list .c{color:var(--mute);font-variant-numeric:tabular-nums}
-.list .sub{grid-column:2/4;height:3px;background:rgba(242,240,244,.05);border-radius:2px;margin-top:-4px}.list .sub i{display:block;height:100%;background:var(--faint);border-radius:2px}
-.list li.title{display:block;color:var(--faint);font-size:12px;padding:14px 0 4px;border:0}
-.note{color:var(--faint);font-size:12.5px}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.band{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:8px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);font-weight:500}
+.brand img{width:22px;height:22px;border-radius:6px}
+h1{font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin:6px 0 0;font-weight:600;letter-spacing:-.01em;max-width:32ch}
+.meta{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px;flex-wrap:wrap}
+.btn{height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .1s}
+.btn:hover{border-color:var(--acc)}.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--acc);color:var(--on-acc);border-color:transparent}
+.btn:disabled{opacity:.5;cursor:default}
+.filters{padding-block:14px;position:sticky;top:0;z-index:5;background:var(--bg)}
+.filters .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:3px;box-shadow:var(--shadow)}
+.seg button{border:0;background:none;height:34px;padding:0 12px;border-radius:7px;color:var(--mute);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--acc-soft);color:var(--acc)}
+.field{display:inline-flex;align-items:center;gap:6px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 10px;box-shadow:var(--shadow)}
+.field label{font-size:12px;color:var(--mute);white-space:nowrap;flex:none}
+.field input,.field select{border:0;background:none;font-size:14px;height:36px;outline:none;width:100%}
+.field:focus-within{outline:2px solid var(--acc);outline-offset:1px}
+.sp{flex:1}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);transition:border-color .2s,transform .2s,box-shadow .2s}
+.kpis .card:hover{transform:translateY(-2px);box-shadow:0 8px 24px light-dark(rgba(17,20,24,.08),rgba(0,0,0,.35))}
+.kt{font-size:13px;color:var(--mute);font-weight:500;display:flex;justify-content:space-between;gap:8px}
+.kv{font-size:clamp(24px,2.6vw,32px);font-weight:600;letter-spacing:-.02em;margin:6px 0 4px;line-height:1.15}
+.kd{font-size:13px;color:var(--mute)}.kd b{font-weight:600}
+.up{color:var(--good)}.down{color:var(--crit)}
+.tg{margin-top:12px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.tbar{height:6px;border-radius:6px;background:var(--grid);margin-top:6px;overflow:hidden}
+.tbar i{display:block;height:100%;border-radius:6px;background:var(--acc)}
+.tbar.miss i{background:var(--prev)}
+.mid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2{font-size:15px;font-weight:600;margin:0}
+.sec{font-size:13px;color:var(--mute);font-weight:500;margin:32px 0 12px}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--mute)}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:16px;height:2px;background:var(--acc);display:inline-block;border-radius:2px}
+.leg i.p{background:none;border-top:2px dashed var(--prev);height:0}
+.plot{position:relative;margin-top:10px}
+#line{width:100%;height:280px;display:block;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;box-shadow:0 6px 20px rgba(0,0,0,.12);white-space:nowrap;z-index:2}
+.tip b{font-size:14px;font-weight:600}
+.bars{display:grid;gap:4px;margin-top:12px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px;border-radius:10px;border:1px solid transparent;background:none;text-align:left;width:100%;transition:background .15s,border-color .15s}
+.bar:hover{background:var(--acc-soft)}
+.bar[aria-pressed=true]{border-color:var(--acc)}
+.bar .n{font-size:14px;font-weight:500}.bar .v{font-size:14px;font-weight:600;text-align:right}
+.bar .s{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.bar .t{flex:1;height:10px;border-radius:0 4px 4px 0;background:var(--grid);overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--acc);border-radius:0 4px 4px 0}
+.bar.dim .t i{background:var(--prev)}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+.tblc{margin-top:12px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.search{flex:1 1 240px;max-width:360px}.search input{font-size:16px}
+.scroll{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--mute);font-weight:500;text-align:left;padding:0;border-bottom:1px solid var(--line)}
+th button{border:0;background:none;padding:10px 8px;width:100%;text-align:inherit;color:inherit;font-weight:500;display:flex;gap:4px;align-items:center;white-space:nowrap}
+th.r,td.r{text-align:right}th.r button{justify-content:flex-end}
+th[aria-sort] button{color:var(--ink)}
+td{padding:11px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr[data-id]{cursor:pointer}
+tbody tr[data-id]:hover,tbody tr[data-id]:focus-visible{background:var(--acc-soft);outline:none}
+.mono{color:var(--mute);font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:3px 9px 3px 7px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.badge i{font-style:normal;font-size:11px;width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;color:var(--on-acc);font-weight:700}
+.b-good i{background:var(--good)}.b-warn i{background:var(--warn)}.b-serious i{background:var(--serious)}.b-crit i{background:var(--crit)}.b-neutral i{background:var(--prev)}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.pager .btn{height:36px}
+.empty,.err{text-align:center;padding:36px 16px;color:var(--mute)}
+.empty b,.err b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.err{border:1px solid var(--crit);border-radius:14px;background:var(--card);margin-bottom:12px}
+.err .btn{margin-top:12px}
+.skel{border-radius:8px;background:var(--skel);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.ret{margin-top:10px;font-size:13px}.ret div:first-child{display:flex;justify-content:space-between}
+.list{margin:8px 0 0;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list li:last-child{border:0}
+.list .n{color:var(--mute);font-size:12px}.list .c{color:var(--mute)}
+.list li.title{display:block;color:var(--mute);font-size:12px;padding:14px 0 4px;border:0}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:20;animation:fade .2s ease}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);border-left:1px solid var(--line);z-index:21;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s ease;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.db{padding:20px;overflow-y:auto;flex:1}
+.amt{font-size:30px;font-weight:600;margin:12px 0 16px;letter-spacing:-.02em}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0 0 20px;font-size:14px}
+dt{color:var(--mute)}dd{margin:0;text-align:right}
+.hist{list-style:none;margin:8px 0 0;padding:0;border-left:2px solid var(--line)}
+.hist li{padding:0 0 14px 14px;position:relative;font-size:14px}
+.hist li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--acc)}
+.hist small{display:block;color:var(--mute);font-size:12px}
+.icon{width:36px;height:36px;padding:0}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 32px));z-index:22;max-height:calc(100% - 32px);overflow:auto}
+.modal form{display:grid;gap:10px;margin-top:12px}
+.modal .field{height:auto;padding:6px 12px;display:grid;gap:0}
+.modal .field input{font-size:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:4px}
+footer{padding-block:24px calc(32px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 /* giriş */
-#login{min-height:calc(100vh - 120px);display:grid;place-items:center}
-.loginCard{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
-.loginCard img{width:48px;height:48px;border-radius:13px}.loginCard h1{font-size:22px;font-weight:600;margin:16px 0 4px}.loginCard p{color:var(--mute);margin:0 0 20px}
-form{display:grid;gap:10px}
-input{font:inherit;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px 14px;min-height:48px;outline:none}
-input:focus{border-color:rgba(227,199,142,.5)}
-.primary{font:inherit;background:var(--ink);color:#121114;font-weight:600;cursor:pointer;border:0;border-radius:12px;min-height:48px;margin-top:4px}
-.primary:disabled{opacity:.6}
-.err{color:var(--bad);font-size:13px;min-height:1em}
-.skel .v{color:transparent;background:rgba(242,240,244,.06);border-radius:6px;width:60%}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.wrap{padding-left:14px;padding-right:14px}.v{font-size:26px}.card{padding:16px}}
+#login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
+.loginCard{width:100%;max-width:380px}
+.loginCard img{width:48px;height:48px;border-radius:13px}
+.loginCard h1{font-size:22px;margin:16px 0 4px}
+.loginCard p{color:var(--mute);margin:0 0 20px}
+.loginCard form{display:grid;gap:10px}
+.loginCard input{border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:12px 14px;min-height:48px;outline:none;font-size:16px}
+.loginCard input:focus{border-color:var(--acc)}
+.loginCard .btn{height:48px;margin-top:4px}
+.errt{color:var(--crit);font-size:13px;min-height:1em}
+/* animasyon */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes fade{from{opacity:0}}
+.anim .card{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+.rows tr{animation:rise .4s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*22ms)}
+.tbar i,.bar .t i{transition:width .8s cubic-bezier(.2,.7,.2,1)}
+#curLine{transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1)}
+#area,#prevLine{animation:fade .9s ease .25s both}
+.modal:not([hidden]){animation:rise .25s cubic-bezier(.2,.7,.2,1)}
+.hist li{animation:rise .35s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*50ms + 120ms)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:1000px){.kpis,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.mid,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tg{flex-direction:column;gap:0}.kpis,.grid4{gap:8px}.card{padding:14px}.filters{position:static}.sp{display:none}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:12px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <section id="login" hidden>
-    <div class="loginCard">
-      <img src="icon-192.png" alt="">
-      <h1>Kelimo Panel</h1>
-      <p>Admin hesabınla giriş yap.</p>
-      <form id="f">
-        <p class="note" hidden>Supabase proje bilgisi</p>
-        <input id="url" placeholder="https://xxxx.supabase.co" autocomplete="off" required>
-        <input id="key" placeholder="Publishable key" autocomplete="off" required>
-        <input id="email" type="email" placeholder="E-posta" autocomplete="username" required>
-        <input id="pass" type="password" placeholder="Şifre" autocomplete="current-password" required>
-        <button class="primary" id="go">Giriş yap</button>
-        <div class="err" id="err"></div>
-      </form>
+
+<section id="login" hidden>
+  <div class="loginCard card">
+    <img src="icon-192.png" alt="">
+    <h1>Kelimo Panel</h1>
+    <p>Admin hesabınla giriş yap.</p>
+    <form id="f">
+      <input id="url" placeholder="https://xxxx.supabase.co" autocomplete="off" required>
+      <input id="key" placeholder="Publishable key" autocomplete="off" required>
+      <input id="email" type="email" placeholder="E-posta" autocomplete="username" required>
+      <input id="pass" type="password" placeholder="Şifre" autocomplete="current-password" required>
+      <button class="btn pri" id="go">Giriş yap</button>
+      <div class="errt" id="err" role="alert"></div>
+    </form>
+  </div>
+</section>
+
+<div id="app" hidden>
+<header class="band"><div class="wrap top">
+  <div><div class="brand"><img src="icon-192.png" alt="">Kelimo · Yönetici paneli</div><h1 id="headline">Gelir paneli</h1></div>
+  <div class="meta"><span id="stamp" aria-live="polite">Yükleniyor…</span><button class="btn" id="targetsBtn" type="button">Hedefler</button><button class="btn" id="refresh" type="button">Yenile</button><button class="btn" id="logout" type="button">Çıkış</button></div>
+</div></header>
+
+<div class="band filters"><div class="wrap">
+  <div class="seg" role="group" aria-label="Tarih aralığı" id="presets">
+    <button type="button" data-p="7">7 gün</button><button type="button" data-p="30">30 gün</button><button type="button" data-p="90">90 gün</button>
+  </div>
+  <div class="field"><label for="from">Başlangıç</label><input type="date" id="from"></div>
+  <div class="field"><label for="to">Bitiş</label><input type="date" id="to"></div>
+  <div class="field"><label for="pf">Mağaza</label><select id="pf"><option value="all">Tümü</option><option value="iOS">App Store</option><option value="Android">Google Play</option></select></div>
+  <div class="field"><label for="plan">Plan</label><select id="plan"><option value="all">Tümü</option></select></div>
+  <span class="sp"></span>
+  <button class="btn" id="csv" type="button">CSV indir</button>
+</div></div>
+
+<main class="band anim"><div class="wrap">
+  <div id="errbox"></div>
+  <section class="kpis" id="kpis" aria-label="Özet göstergeler"></section>
+  <section class="mid" id="midsec">
+    <div class="card" style="--i:4">
+      <div class="ch"><h2>Günlük gelir</h2><div class="leg"><span><i></i>Bu dönem</span><span><i class="p"></i>Önceki dönem</span></div></div>
+      <div class="plot"><svg id="line" role="img" aria-label="Günlük gelir çizgi grafiği"></svg><div class="tip" id="tip" hidden></div></div>
+    </div>
+    <div class="card" style="--i:5">
+      <div class="ch"><h2>Plana göre gelir</h2></div>
+      <div class="bars" id="bars"></div>
+      <div class="note">Bir plana dokun, tüm panel o plana göre süzülsün.</div>
     </div>
   </section>
-
-  <section id="app" hidden>
-    <div class="top">
-      <div class="brand"><img src="icon-192.png" alt=""><div><b>Kelimo Panel</b><span id="meta"></span></div></div>
-      <div class="tools">
-        <div class="seg" id="days" role="tablist" aria-label="Dönem">
-          <button data-d="7">7 gün</button><button data-d="30" class="on">30 gün</button><button data-d="90">90 gün</button>
-        </div>
-        <button class="icon" id="refresh" title="Yenile">Yenile</button>
-        <button class="icon" id="logout">Çıkış</button>
-      </div>
+  <section class="card tblc" id="tblsec" style="--i:6">
+    <div class="tools">
+      <h2>Abonelik olayları</h2>
+      <div class="field search"><label for="q">Ara</label><input id="q" type="search" placeholder="Kullanıcı, plan, olay…" autocomplete="off"></div>
     </div>
-
-    <h2>Para</h2>
-    <div class="grid" id="money"></div>
-
-    <h2>Satış hunisi</h2>
-    <div class="grid" id="funnel"></div>
-    <div class="card" id="plans" style="margin-top:12px"></div>
-
-    <h2>Kullanıcılar</h2>
-    <div class="grid" id="users"></div>
-
-    <h2>Günlük</h2>
-    <div class="wide">
-      <div class="card">
-        <div class="chartHead"><div class="k">Günlük hareket</div>
-          <div class="legend"><span><i style="background:var(--acc)"></i>Aktif</span><span><i style="background:#8a8494"></i>Yeni hesap</span><span><i style="background:var(--good)"></i>Satın alma</span></div></div>
-        <div id="chart"></div>
-      </div>
-      <div class="card"><div class="k">Geri dönüş oranı</div><div class="s">Hesap açtıktan sonra uygulamaya dönenler</div><div id="ret"></div></div>
-    </div>
-
-    <h2>Öğrenme ve kalite</h2>
-    <div class="wide">
-      <div class="card"><div class="k">En zor kelimeler</div><div class="s">Son 30 günde en çok "tekrar" denenler</div><ul class="list" id="hard"></ul></div>
-      <div class="card"><div class="k">Sorunlar</div><div class="s">Son 7 gün</div><ul class="list" id="qual"></ul></div>
-    </div>
-    <p class="note" style="margin-top:28px">Gelir tutarı RevenueCat panelinde (Charts), indirme sayısı App Store Connect'te görünür. Bu sayfa hesap açan kullanıcıları sayar.</p>
+    <div class="scroll"><table class="stack" id="tbl"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
+    <div class="pager" id="pager"></div>
   </section>
+
+  <div class="sec">Uygulama</div>
+  <section class="grid4" id="users"></section>
+  <section class="two">
+    <div class="card" style="--i:11"><h2>En zor kelimeler</h2><div class="note" style="margin-top:2px">Son 30 günde en çok "tekrar" denenler</div><ul class="list" id="hard"></ul></div>
+    <div class="card" style="--i:12"><h2>Sorunlar</h2><div class="note" style="margin-top:2px">Son 7 gün</div><ul class="list" id="qual"></ul></div>
+  </section>
+</div></main>
+
+<footer class="band"><div class="wrap">
+  <span id="foot">Tutarlar mağazanın bildirdiği KDV dahil fiyattır; Apple/Google komisyonu düşülmemiştir. Gelir yalnız TL satışları toplar.</span>
+  <span class="field" id="demoState" hidden><label for="demo">Durum önizleme</label><select id="demo"><option value="ok">Normal</option><option value="loading">Yükleniyor</option><option value="empty">Boş</option><option value="error">Hata</option></select></span>
+</div></footer>
 </div>
 
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" aria-hidden="true">
+  <div class="dh"><h2 id="dtitle">Olay detayı</h2><button class="btn icon" id="dclose" type="button" aria-label="Kapat">✕</button></div>
+  <div class="db" id="dbody"></div>
+</aside>
+<div class="card modal" id="tgbox" role="dialog" aria-modal="true" aria-labelledby="tgt" hidden>
+  <h2 id="tgt">Hedefler</h2>
+  <div class="note">Kartlardaki hedef çubukları bunlara göre hesaplanır. Bu cihazda saklanır.</div>
+  <form id="tgform">
+    <div class="field"><label for="t_rev">Aylık gelir hedefi (₺)</label><input id="t_rev" type="number" inputmode="numeric" min="0" step="100"></div>
+    <div class="field"><label for="t_paid">Aylık yeni Premium hedefi</label><input id="t_paid" type="number" inputmode="numeric" min="0"></div>
+    <div class="field"><label for="t_conv">Deneme → ödeme hedefi (%)</label><input id="t_conv" type="number" inputmode="decimal" min="0" max="100" step="0.5"></div>
+    <div class="field"><label for="t_churn">İptal oranı üst sınırı (%)</label><input id="t_churn" type="number" inputmode="decimal" min="0" max="100" step="0.5"></div>
+    <div class="row"><button class="btn" type="button" id="tgclose">Vazgeç</button><button class="btn pri" type="submit">Kaydet</button></div>
+  </form>
+</div>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="words.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
-const $ = (id) => document.getElementById(id);
-const fmt = (n) => n == null ? '–' : Number(n).toLocaleString('tr-TR');
-const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
-let sb = null;
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+const DEMO=new URLSearchParams(location.search).has('demo');
+let sb=null;
 
-function card(k, v, s, hero) { return `<div class="card${hero ? ' hero' : ''}"><div class="k">${k}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`; }
-let DAYS = 30;
-function esc(t) { return String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+// ---- Takvim: bugünden geriye 365 gün ----
+const N=365,DAY=864e5;
+let END=new Date();END=new Date(END.getFullYear(),END.getMonth(),END.getDate());
+const dayDate=i=>new Date(END.getFullYear(),END.getMonth(),END.getDate()-(N-1-i));
+const dayIndex=t=>{const d=new Date(t);return Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-dayDate(0))/DAY)};
 
-function chart(daily) {
-  const box = $('chart'), W = Math.max(320, box.clientWidth || 640), H = 220, L = 28, R = 8, T = 10, B = 24, n = daily.length;
-  const max = Math.max(1, ...daily.map((d) => Math.max(d.active, d.signups, d.purchases)));
-  const x = (i) => L + (i * (W - L - R)) / Math.max(1, n - 1), y = (v) => H - B - (v / max) * (H - T - B);
-  const path = (key) => daily.map((d, i) => { const px = x(i), py = y(d[key]); if (!i) return `M${px},${py}`; const qx = x(i - 1), qy = y(daily[i - 1][key]), cx = (qx + px) / 2; return `C${cx},${qy} ${cx},${py} ${px},${py}`; }).join('');
-  const grid = [0, .5, 1].map((t) => `<line x1="${L}" x2="${W - R}" y1="${y(max * t)}" y2="${y(max * t)}" stroke="rgba(242,240,244,.07)"/><text x="0" y="${y(max * t) + 4}">${Math.round(max * t)}</text>`).join('');
-  const lab = (i) => daily[i].day.slice(5).split('-').reverse().join('.');
-  const labels = [0, Math.floor((n - 1) / 2), n - 1].map((i, k) => `<text x="${x(i)}" y="${H - 4}" text-anchor="${['start', 'middle', 'end'][k]}">${lab(i)}</text>`).join('');
-  const a = path('active');
-  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Günlük aktif kullanıcı, yeni hesap ve satın alma">
-    <defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e3c78e" stop-opacity=".28"/><stop offset="1" stop-color="#e3c78e" stop-opacity="0"/></linearGradient></defs>
-    ${grid}<path d="${a}L${x(n - 1)},${y(0)}L${x(0)},${y(0)}Z" fill="url(#ga)"/>
-    <path d="${path('signups')}" fill="none" stroke="#8a8494" stroke-width="1.5"/><path d="${path('purchases')}" fill="none" stroke="var(--good)" stroke-width="1.5"/>
-    <path d="${a}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round"/>${labels}
-    <line id="cl" y1="${T}" y2="${H - B}" stroke="rgba(242,240,244,.25)" stroke-dasharray="3 3" opacity="0"/><circle id="cd" r="4.5" fill="var(--acc)" stroke="#0f0e11" stroke-width="2" opacity="0"/></svg><div class="tip" id="tip"></div>`;
-  const svg = box.querySelector('svg'), tip = $('tip'), cl = $('cl'), cd = $('cd');
-  const move = (ev) => {
-    const r = svg.getBoundingClientRect(), mx = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) * (W / r.width);
-    const i = Math.max(0, Math.min(n - 1, Math.round(((mx - L) / (W - L - R)) * (n - 1)))), d = daily[i], px = x(i);
-    cl.setAttribute('x1', px); cl.setAttribute('x2', px); cl.setAttribute('opacity', 1); cd.setAttribute('cx', px); cd.setAttribute('cy', y(d.active)); cd.setAttribute('opacity', 1);
-    tip.innerHTML = `<b>${new Date(d.day).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })}</b><span>Aktif <em>${fmt(d.active)}</em></span><span>Yeni hesap <em>${fmt(d.signups)}</em></span><span>Satın alma <em>${fmt(d.purchases)}</em></span>`;
-    tip.style.left = Math.max(70, Math.min(r.width - 70, px * (r.width / W))) + 'px'; tip.style.opacity = 1;
-  };
-  const leave = () => { tip.style.opacity = 0; cl.setAttribute('opacity', 0); cd.setAttribute('opacity', 0); };
-  svg.addEventListener('mousemove', move); svg.addEventListener('touchmove', move, { passive: true }); svg.addEventListener('mouseleave', leave); svg.addEventListener('touchend', leave);
-}
-let LAST = null;
-window.addEventListener('resize', () => { if (LAST) chart(LAST); });
+const PLANS={yil:'Yıllık',ay:'Aylık',omur:'Ömür boyu',ind:'İndirimli yıllık',diger:'Diğer'};
+const PLAN_OF={kelimo_annual:'yil',kelimo_monthly:'ay',kelimo_lifetime:'omur',kelimo_annual_winback:'ind'};
+const ST={trial:['Deneme başladı','neutral','•'],convert:['Ücretliye geçti','good','✓'],new:['Yeni abonelik','good','✓'],renew:['Yenilendi','good','↻'],life:['Satın alındı','good','✓'],cancel:['İptal','serious','–'],refund:['İade','crit','!'],issue:['Ödeme sorunu','warn','!'],expire:['Süresi doldu','neutral','·'],change:['Plan değişti','neutral','↔'],uncancel:['İptal geri alındı','good','↻'],other:['Diğer','neutral','·']};
+const STORE={iOS:'App Store',Android:'Google Play',other:'Diğer'};
+let ev=[],byUser={},APP=null;
 
-// Ürün kimliğinden okunur ad (App Store / Play ürün kimlikleri)
-const planName = (id) => /winback|indirim/i.test(id) ? 'Yıllık (indirimli teklif)' : /annual|year|yillik/i.test(id) ? 'Yıllık' : /month|aylik/i.test(id) ? 'Aylık' : /life|omur/i.test(id) ? 'Ömür boyu' : id;
-
-function renderFunnel(f, days) {
-  if (!f) { $('funnel').innerHTML = card('Satış hunisi', '—', 'Supabase\'de 0012_funnel.sql çalıştırılınca görünür'); $('plans').hidden = true; return; }
-  $('funnel').innerHTML =
-    card('Denemeye başlayan', fmt(f.trials_started), `son ${days} gün · şu an denemede ${fmt(f.trials_active)}`) +
-    card('Denemesi biten', fmt(f.trials_ended), `son ${days} gün`) +
-    card('Satın alan', fmt(f.purchases), `son ${days} gün · yenileme ${fmt(f.renewals)}`) +
-    card('Dönüşüm', f.conversion == null ? 'veri yok' : '%' + f.conversion, 'ücretliye geçen / denemesi biten', true);
-  const rows = Object.entries(f.by_product || {}).map(([k, n]) => [planName(k), n]).sort((a, b) => b[1] - a[1]);
-  const top = Math.max(1, ...rows.map((x) => x[1]));
-  $('plans').hidden = false;
-  $('plans').innerHTML = '<div class="k">Aktif Premium · plana göre</div>' + (rows.length
-    ? rows.map(([k, n]) => `<div class="ret"><div><span>${esc(k)}</span><em>${fmt(n)}</em></div><div class="bar"><i style="width:${(100 * n) / top}%"></i></div></div>`).join('')
-    : '<div class="s" style="margin-top:8px">Henüz satın alma yok</div>') +
-    '<div class="s" style="margin-top:12px">İndirme sayısı App Store Connect ve Google Play Console\'da görünür.</div>';
+// Sunucudaki RevenueCat olayını panel olayına çevir
+function fromServer(r){
+  const p=Number(r.price)||0,t=r.type;
+  const kind=t==='INITIAL_PURCHASE'?(r.period_type==='TRIAL'?'trial':'new'):t==='NON_RENEWING_PURCHASE'?'life':t==='RENEWAL'?(r.trial_conversion?'convert':'renew'):t==='CANCELLATION'?(p<0?'refund':'cancel'):t==='REFUND'?'refund':t==='BILLING_ISSUE'?'issue':t==='EXPIRATION'?'expire':t==='PRODUCT_CHANGE'?'change':t==='UNCANCELLATION'?'uncancel':'other';
+  const counts=['convert','new','renew','life','refund'].includes(kind);
+  const amt=counts&&(r.currency||'TRY')==='TRY'?p:0;
+  const at=new Date(r.at);
+  return {id:String(r.id),d:dayIndex(at),h:at.getHours(),m:at.getMinutes(),type:kind,plan:PLAN_OF[r.product_id]||'diger',amt,raw:counts?p:0,cur:r.currency||'',u:r.user_ref||'—',pf:r.store==='APP_STORE'?'iOS':r.store==='PLAY_STORE'?'Android':'other'};
 }
 
-function render(s, days) {
-  const b = s.billing || {}, p = s.premium, u = s.users;
-  const buys = (b.INITIAL_PURCHASE || 0) + (b.NON_RENEWING_PURCHASE || 0);
-  $('money').innerHTML =
-    card('Yeni satın alma', fmt(buys), `son ${days} gün · ömür boyu ${fmt(b.NON_RENEWING_PURCHASE || 0)}`, true) +
-    card('Yenileme', fmt(b.RENEWAL || 0), `son ${days} gün`) +
-    card('Aktif Premium', fmt(p.active), `ömür boyu ${fmt(p.lifetime)}`) +
-    card('İptal / iade', `${fmt(b.CANCELLATION || 0)} / ${fmt(b.REFUND || 0)}`, `son ${days} gün`);
-  const conv = u.total ? Math.round((100 * p.active) / u.total) : 0;
-  $('users').innerHTML =
-    card('Toplam hesap', fmt(u.total), `son 7 gün +${fmt(u.new_7d)} · son 30 gün +${fmt(u.new_30d)}`) +
-    card('Bugün aktif', fmt(u.active_1d), `7 gün ${fmt(u.active_7d)} · 30 gün ${fmt(u.active_30d)}`) +
-    card('Premium oranı', `%${conv}`, 'aktif Premium / toplam hesap') +
-    card('Bildirim açık', fmt(u.notify_on), 'günlük hatırlatma');
-  LAST = s.daily; chart(s.daily);
-  const r = s.retention || {};
-  $('ret').innerHTML = [['1. gün', r.d1], ['7. gün', r.d7], ['30. gün', r.d30]].map(([k, v]) =>
-    `<div class="ret"><div><span>${k}</span><em>${v == null ? 'veri yok' : '%' + v}</em></div><div class="bar"><i style="width:${v || 0}%"></i></div></div>`).join('');
-  const hard = s.learning.hardest, top = Math.max(1, ...hard.map((h) => h.again));
-  $('hard').innerHTML = hard.length ? hard.map((h, i) => `<li><span class="n">${i + 1}</span><span>${esc(window.WORDS?.[h.word_id] ?? h.word_id)}</span><span class="c">${h.again}</span><span class="sub"><i style="width:${(100 * h.again) / top}%"></i></span></li>`).join('')
-    : '<li><span></span><span class="c">Henüz veri yok</span><span></span></li>';
-  const q = s.quality;
-  const row = (t, c) => `<li><span></span><span>${t}</span><span class="c">${c}</span></li>`;
-  $('qual').innerHTML = `<li class="title">Uygulama hataları · ${fmt(q.errors_7d)}</li>` + (q.top_errors.map((e) => row(esc(e.message), e.n)).join('') || row('Hata yok', '')) +
-    `<li class="title">Kelime bildirimleri · ${fmt(q.word_reports_7d)}</li>` + (q.top_reported.map((w) => row(esc(window.WORDS?.[w.word_id] ?? w.word_id), w.n)).join('') || row('Bildirim yok', ''));
-  $('meta').textContent = `Güncellendi ${new Date(s.generated_at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}`;
-}
-
-async function load() {
-  const days = DAYS;
-  if (!sb) { render(sample(days), days); renderFunnel(sampleFunnel(), days); return; }
-  const [{ data, error }, fu] = await Promise.all([sb.rpc('admin_stats', { days }), sb.rpc('admin_funnel', { days })]);
-  if (error) { $('meta').textContent = error.message.includes('not admin') ? 'Bu hesap admin değil.' : 'Hata: ' + error.message; return; }
-  render(data, days);
-  renderFunnel(fu.error ? null : fu.data, days);
-}
-
-function sampleFunnel() {
-  return { trials_started: 640, trials_active: 151, trials_ended: 489, purchases: 39, conversion: 8.0, renewals: 9, cancellations: 5,
-    by_product: { kelimo_annual: 21, kelimo_monthly: 9, kelimo_lifetime: 6, kelimo_annual_winback: 4 } };
-}
-
-// Örnek veri: ?demo ile açılınca (sunucu olmadan görünümü görmek için)
-function sample(days) {
-  const daily = Array.from({ length: days }, (_, i) => {
-    const d = new Date(Date.now() - (days - 1 - i) * 864e5), t = i / days;
-    return { day: d.toISOString().slice(0, 10), signups: Math.round(8 + 10 * t + 4 * Math.sin(i)), active: Math.round(40 + 90 * t + 12 * Math.sin(i / 2)), purchases: Math.round(1 + 3 * t + (i % 5 === 0 ? 2 : 0)), reviews: 0 };
-  });
-  return { generated_at: new Date().toISOString(),
-    users: { total: 412, new_7d: 96, new_30d: 318, active_1d: 128, active_7d: 241, active_30d: 357, notify_on: 233, friends_pairs: 41 },
-    retention: { d1: 46, d7: 24, d30: 11 },
-    premium: { active: 37, lifetime: 6, invite_reward_active: 4, invite_codes_used: 19 },
-    billing: { INITIAL_PURCHASE: 33, NON_RENEWING_PURCHASE: 6, RENEWAL: 9, CANCELLATION: 5, REFUND: 1 },
-    daily, learning: { hardest: [{ word_id: 'reluctant', again: 41 }, { word_id: 'thorough', again: 37 }, { word_id: 'eventually', again: 30 }, { word_id: 'sensible', again: 26 }, { word_id: 'actually', again: 22 }] },
-    quality: { errors_7d: 3, top_errors: [{ message: 'Network request failed', n: 2 }], word_reports_7d: 4, top_reported: [{ word_id: 'wasted', n: 2 }] } };
-}
-
-function showApp() {
-  $('login').hidden = true; $('app').hidden = false; load();
-  // Sayfa açıkken dakikada bir kendiliğinden yenilenir; sekmeye geri dönünce de hemen yenilenir
-  setInterval(() => { if (!document.hidden) load(); }, 60_000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
-}
-$('days').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; DAYS = Number(b.dataset.d); [...$('days').children].forEach((x) => x.classList.toggle('on', x === b)); load(); };
-$('refresh').onclick = load;
-$('logout').onclick = async () => { await sb?.auth.signOut(); location.reload(); };
-$('f').onsubmit = async (e) => {
-  e.preventDefault(); $('err').textContent = ''; $('go').disabled = true; $('go').textContent = 'Giriş yapılıyor…';
-  store.set('kp_url', $('url').value.trim()); store.set('kp_key', $('key').value.trim());
-  sb = supabase.createClient($('url').value.trim(), $('key').value.trim());
-  const { error } = await sb.auth.signInWithPassword({ email: $('email').value, password: $('pass').value });
-  $('go').disabled = false; $('go').textContent = 'Giriş yap';
-  if (error) { $('err').textContent = error.message.includes('Invalid login') ? 'E-posta ya da şifre yanlış.' : 'Giriş olmadı: ' + error.message; sb = null; return; }
-  showApp();
-};
-
-(async () => {
-  if (new URLSearchParams(location.search).has('demo')) { $('meta').textContent = 'Örnek veri'; showApp(); return; }
-  const url = store.get('kp_url') || 'https://ycftjerurdihdapzlwrz.supabase.co', key = store.get('kp_key') || 'sb_publishable_Jcx6cxpwYz2E2DE0-ZG50w_WVfn1Vdd';
-  $('url').value = url; $('key').value = key;
-  // Proje bilgisi hazır: yalnız e-posta ve şifre sorulur
-  $('url').hidden = true; $('key').hidden = true;
-  if (window.supabase) {
-    sb = supabase.createClient(url, key);
-    const { data } = await sb.auth.getSession();
-    if (data.session) return showApp();
+// ?demo: örnek veri (sabit tohumla)
+function demoEvents(){
+  let seed=7;const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const pois=l=>{const L=Math.exp(-l);let k=0,p=1;do{k++;p*=rnd()}while(p>L);return k-1};
+  const out=[];let uid=48100;
+  const add=(d,type,plan,amt,u,pf)=>{if(d<0||d>=N)return;out.push({id:'EV'+(900000+out.length),d,h:Math.floor(rnd()*24),m:Math.floor(rnd()*60),type,plan,amt,raw:amt,cur:'TRY',u,pf})};
+  for(let d=0;d<N;d++){
+    const g=.35+.65*d/(N-1),wd=dayDate(d).getDay(),wf=(wd===0||wd===6)?1.2:1;
+    for(const [pf,sh] of [['iOS',.68],['Android',.32]]){
+      const u=()=>'K-'+(uid++).toString(16).toUpperCase().padStart(6,'0');
+      for(let i=pois(30*g*wf*sh);i>0;i--){const id=u();add(d,'trial','yil',0,id,pf);const r=rnd();
+        if(r<.37){add(d+7,'convert','yil',399.99,id,pf);if(rnd()<.015)add(d+9,'refund','yil',-399.99,id,pf)}
+        else if(r<.55)add(d+1+Math.floor(rnd()*6),'cancel','yil',0,id,pf)}
+      for(let i=pois(4.2*g*wf*sh);i>0;i--){const id=u();add(d,'new','ay',59.99,id,pf);
+        for(let k=d+30;k<N+30;k+=30){if(rnd()<.8){if(rnd()<.05)add(k-1,'issue','ay',0,id,pf);add(k,'renew','ay',59.99,id,pf)}else{add(k-3,'cancel','ay',0,id,pf);break}}}
+      for(let i=pois(.55*g*sh);i>0;i--)add(d,'life','omur',999.99,u(),pf);
+      for(let i=pois(.4*g*sh);i>0;i--)add(d,'new','ind',279.99,u(),pf);
+    }
   }
-  $('login').hidden = false;
+  return out;
+}
+function demoApp(){
+  return {users:{total:4120,new_7d:610,new_30d:2240,active_1d:1280,active_7d:2410,active_30d:3570,notify_on:2330},retention:{d1:46,d7:24,d30:11},
+    learning:{hardest:[{word_id:'reluctant',again:41},{word_id:'thorough',again:37},{word_id:'eventually',again:30},{word_id:'sensible',again:26},{word_id:'actually',again:22}]},
+    quality:{errors_7d:3,top_errors:[{message:'Network request failed',n:2}],word_reports_7d:4,top_reported:[{word_id:'wasted',n:2}]}};
+}
+
+// ---- Biçimler ----
+const tl=v=>(v<0?'−':'')+'₺'+Math.abs(v).toLocaleString('tr-TR',{maximumFractionDigits:0});
+const tl2=v=>(v<0?'−':'')+'₺'+Math.abs(v).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money=e=>e.cur&&e.cur!=='TRY'?(e.raw<0?'−':'')+Math.abs(e.raw).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+e.cur:tl2(e.raw);
+const num=v=>v==null?'—':Number(v).toLocaleString('tr-TR');
+const pct=v=>v==null?'—':'%'+v.toLocaleString('tr-TR',{maximumFractionDigits:1});
+const dshort=i=>dayDate(i).toLocaleDateString('tr-TR',{day:'numeric',month:'short'});
+const dlong=i=>dayDate(i).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+const hm=e=>String(e.h).padStart(2,'0')+':'+String(e.m).padStart(2,'0');
+const iso=i=>{const d=dayDate(i);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fromIso=s=>{const [y,m,dd]=s.split('-').map(Number);return Math.round((new Date(y,m-1,dd)-dayDate(0))/DAY)};
+
+// ---- Hedefler (aylık; bu cihazda) ----
+const TDEF={rev:30000,paid:90,conv:35,churn:15};
+let T={...TDEF};if(DEMO)Object.assign(T,{rev:175000,paid:470});else try{Object.assign(T,JSON.parse(LS.get('kp_targets')||'{}'))}catch{}
+
+// ---- Durum ----
+const S={from:N-30,to:N-1,pf:'all',plan:'all',q:'',sk:'d',sd:-1,page:0,view:'loading',preview:'ok'};
+const PAGE=20;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let animLine=false,QUIET=false;
+const growBars=root=>{if(RM||QUIET)return;const els=root.querySelectorAll('i[data-w]');for(const i of els)i.style.width='0%';requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const i of els)i.style.width=i.dataset.w}))};
+const countUp=(el,to,fmt,from=0)=>{if(RM||QUIET||to==null){el.textContent=to==null?'—':fmt(to);return}const t0=performance.now(),D=900;const step=now=>{const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3),cv=from+(to-from)*e;el.textContent=fmt(Number.isInteger(to)?Math.round(cv):cv);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const lastKpi={};
+const match=e=>(S.pf==='all'||e.pf===S.pf)&&(S.plan==='all'||e.plan===S.plan);
+const pick=(f,t)=>ev.filter(e=>e.d>=f&&e.d<=t&&match(e));
+function stats(f,t){
+  if(f<0)return null;
+  const E=pick(f,t);
+  const rev=E.reduce((s,e)=>s+e.amt,0);
+  const paid=E.filter(e=>e.type==='convert'||e.type==='life'||e.type==='new').length;
+  const conv=E.filter(e=>e.type==='convert').length;
+  const ending=ev.filter(e=>e.type==='trial'&&e.d+7>=f&&e.d+7<=t&&e.d+7<N&&match(e)).length;
+  const starts=E.filter(e=>e.type==='trial'||e.type==='new').length,canc=E.filter(e=>e.type==='cancel').length;
+  return {rev,paid,conv:ending?conv/ending*100:null,churn:starts?canc/starts*100:null,n:E.length,E};
+}
+const K=[
+  {k:'rev',t:'Gelir',f:tl,tg:d=>T.rev/30*d,good:1,rel:1},
+  {k:'paid',t:'Yeni Premium',f:num,tg:d=>Math.max(1,Math.round(T.paid/30*d)),good:1,rel:1},
+  {k:'conv',t:'Deneme → ödeme',f:pct,tg:()=>T.conv,good:1,rel:0},
+  {k:'churn',t:'İptal oranı',f:pct,tg:()=>T.churn,good:-1,rel:0,sub:'iptal / yeni başlangıç'}];
+
+function renderKpis(cur,prev,days){
+  const el=$('#kpis');
+  if(S.view==='loading'){el.innerHTML=K.map(()=>'<div class="card"><div class="skel" style="height:14px;width:50%"></div><div class="skel" style="height:30px;width:70%;margin:12px 0"></div><div class="skel" style="height:12px;width:80%"></div></div>').join('');return}
+  el.innerHTML=K.map((k,ki)=>{
+    const v=cur?cur[k.k]:null,p=prev?prev[k.k]:null,tg=k.tg(days);
+    let d='<span class="kd">Önceki dönem verisi yok</span>';
+    if(v!=null&&p!=null){
+      const ch=k.rel?(p?(v-p)/Math.abs(p)*100:null):v-p;
+      if(ch!=null){const better=ch*k.good>=0,arrow=ch>=0?'▲':'▼';
+        d=`<span class="kd"><b class="${better?'up':'down'}">${arrow} ${k.rel?'%':''}${Math.abs(ch).toLocaleString('tr-TR',{maximumFractionDigits:1})}${k.rel?'':' puan'}</b> önceki ${days} güne göre</span>`}
+    }
+    let g='';
+    if(v!=null&&tg>0){
+      if(k.good>0){const r=v/tg;g=`<div class="tg"><span>Hedef ${k.f(tg)}</span><span>Hedefe göre %${Math.round(r*100)}</span></div><div class="tbar${r<1?' miss':''}"><i data-w="${Math.min(r,1)*100}%" style="width:${Math.min(r,1)*100}%"></i></div>`}
+      else{const ok=v<=tg;g=`<div class="tg"><span>Hedef ≤ ${k.f(tg)}</span><span>${ok?'Tutuyor':'Hedefin üstünde'}</span></div><div class="tbar${ok?'':' miss'}"><i data-w="${Math.min(v/tg,1)*100}%" style="width:${Math.min(v/tg,1)*100}%"></i></div>`}
+    }
+    return `<div class="card" style="--i:${ki}"><div class="kt"><span>${k.t}</span>${k.sub?`<span>${k.sub}</span>`:''}</div><div class="kv" data-k="${k.k}">${v==null?'—':k.f(v)}</div>${d}${g}</div>`;
+  }).join('');
+  for(const k of K){const v=cur?cur[k.k]:null;countUp(el.querySelector(`.kv[data-k="${k.k}"]`),v,k.f,lastKpi[k.k]??0);lastKpi[k.k]=v??0}
+  growBars(el);
+}
+
+// ---- Çizgi grafik ----
+let LD=null;
+function drawLine(){
+  const svg=$('#line'),W=svg.clientWidth||600,H=280,P={l:58,r:14,t:14,b:30};
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  if(S.view==='loading'){svg.innerHTML=`<rect x="0" y="0" width="${W}" height="${H}" rx="10" fill="var(--skel)"/>`;return}
+  if(!LD||!LD.cur.some(v=>v!==0)){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--mute)" font-size="14">Bu aralıkta gelir yok</text>`;return}
+  const {cur,prev,f}=LD,n=cur.length,max=Math.max(...cur,...prev.filter(v=>v!=null),1);
+  const step=Math.pow(10,Math.floor(Math.log10(max/4))),nice=[1,2,2.5,5,10].map(m=>m*step).find(s=>s*4>=max)||step*10;
+  const x=i=>n===1?(P.l+W-P.r)/2:P.l+i*(W-P.l-P.r)/(n-1),y=v=>P.t+(1-v/(nice*4))*(H-P.t-P.b);
+  let s='';
+  for(let i=0;i<=4;i++){const v=nice*i,yy=y(v);s+=`<line x1="${P.l}" x2="${W-P.r}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/><text x="${P.l-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="var(--mute)">${v>=1000?'₺'+(v/1000).toLocaleString('tr-TR')+' bin':'₺'+v.toLocaleString('tr-TR')}</text>`}
+  const ticks=Math.min(n,W<480?3:6);
+  for(let j=0;j<ticks;j++){const i=ticks===1?0:Math.round(j*(n-1)/(ticks-1));s+=`<text x="${x(i)}" y="${H-8}" text-anchor="${j===0&&n>1?'start':j===ticks-1&&n>1?'end':'middle'}" font-size="11" fill="var(--mute)">${dshort(f+i)}</text>`}
+  const path=a=>a.map((v,i)=>v==null?'':(i&&a[i-1]!=null?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+  if(prev.some(v=>v!=null))s+=`<path id="prevLine" d="${path(prev)}" fill="none" stroke="var(--prev)" stroke-width="2" stroke-dasharray="4 4" stroke-linejoin="round"/>`;
+  s+=`<path id="area" d="${path(cur)} L${x(n-1)} ${y(0)} L${x(0)} ${y(0)} Z" fill="var(--acc-soft)"/>`;
+  s+=`<path id="curLine" d="${path(cur)}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  s+=`<g id="hov" visibility="hidden"><line id="hl" y1="${P.t}" y2="${H-P.b}" stroke="var(--mute)" stroke-dasharray="2 3"/><circle id="hp" r="4.5" fill="var(--card)" stroke="var(--prev)" stroke-width="2"/><circle id="hc" r="5" fill="var(--acc)" stroke="var(--card)" stroke-width="2"/></g>`;
+  s+=`<rect id="hit" x="${P.l}" y="0" width="${W-P.l-P.r}" height="${H}" fill="transparent"/>`;
+  svg.innerHTML=s;
+  if(animLine&&!RM&&!QUIET){animLine=false;const cl=svg.querySelector('#curLine'),L=cl.getTotalLength();cl.style.strokeDasharray=L;cl.style.strokeDashoffset=L;cl.getBoundingClientRect();requestAnimationFrame(()=>{cl.style.strokeDashoffset='0'})}
+  else{animLine=false;for(const id of ['#area','#prevLine'])svg.querySelector(id)?.style.setProperty('animation','none')}
+  const tip=$('#tip'),hov=svg.querySelector('#hov');
+  const move=e2=>{
+    const r=svg.getBoundingClientRect(),px=e2.clientX-r.left,i=Math.max(0,Math.min(n-1,Math.round(n===1?0:(px-P.l)/(W-P.l-P.r)*(n-1))));
+    hov.setAttribute('visibility','visible');
+    const hl=svg.querySelector('#hl');hl.setAttribute('x1',x(i));hl.setAttribute('x2',x(i));
+    const hc=svg.querySelector('#hc'),hp=svg.querySelector('#hp');hc.setAttribute('cx',x(i));hc.setAttribute('cy',y(cur[i]));
+    if(prev[i]!=null){hp.setAttribute('cx',x(i));hp.setAttribute('cy',y(prev[i]));hp.setAttribute('visibility','visible')}else hp.setAttribute('visibility','hidden');
+    tip.hidden=false;
+    tip.innerHTML=`<div class="mono">${esc(dlong(f+i))}</div><b>${tl(cur[i])}</b>${prev[i]!=null?`<div class="mono">Önceki dönem: ${tl(prev[i])}</div>`:''}`;
+    const tw=tip.offsetWidth,lx=x(i)+12+tw>W?x(i)-12-tw:x(i)+12;
+    tip.style.left=Math.max(0,lx)+'px';tip.style.top='12px';
+  };
+  const hide=()=>{hov.setAttribute('visibility','hidden');tip.hidden=true};
+  const hit=svg.querySelector('#hit');hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);hit.addEventListener('pointerleave',hide);
+}
+const lineObs=new ResizeObserver(()=>drawLine());lineObs.observe($('#line'));
+
+// ---- Plan barları ----
+function renderBars(){
+  const el=$('#bars');
+  if(S.view==='loading'){el.innerHTML=[1,2,3,4].map(()=>'<div class="skel" style="height:44px"></div>').join('');return}
+  const E=ev.filter(e=>e.d>=S.from&&e.d<=S.to&&(S.pf==='all'||e.pf===S.pf));
+  const rows=Object.keys(PLANS).map(k=>({k,v:E.filter(e=>e.plan===k).reduce((s,e)=>s+e.amt,0)})).filter(r=>r.k!=='diger'||r.v).sort((a,b)=>b.v-a.v);
+  const tot=rows.reduce((s,r)=>s+Math.max(r.v,0),0),max=Math.max(...rows.map(r=>r.v),1);
+  if(!tot){el.innerHTML='<div class="empty"><b>Kayıt yok</b>Bu aralıkta plan geliri bulunmadı.</div>';return}
+  el.innerHTML=rows.map(r=>{const sh=Math.round(Math.max(r.v,0)/tot*100),w=Math.max(r.v,0)/max*100;
+    return `<button type="button" class="bar${S.plan!=='all'&&S.plan!==r.k?' dim':''}" data-k="${r.k}" aria-pressed="${S.plan===r.k}" title="${esc(PLANS[r.k])}: ${tl(r.v)} (%${sh})"><span class="n">${esc(PLANS[r.k])}</span><span class="v">${tl(r.v)}</span><span class="s"><span class="t"><i data-w="${w}%" style="width:${w}%"></i></span>%${sh}</span></button>`}).join('');
+  growBars(el);
+}
+
+// ---- Tablo ----
+const COLS=[{k:'d',t:'Tarih'},{k:'u',t:'Kullanıcı'},{k:'type',t:'Olay'},{k:'plan',t:'Plan'},{k:'pf',t:'Mağaza'},{k:'amt',t:'Tutar',r:1}];
+const tkey=e=>e.d*1440+e.h*60+e.m;
+const val=(e,k)=>k==='d'?tkey(e):k==='type'?ST[e.type][0]:k==='plan'?PLANS[e.plan]:k==='pf'?STORE[e.pf]:k==='amt'?e.raw:e[k];
+function tableRows(){
+  const q=S.q.trim().toLocaleLowerCase('tr');
+  let R=pick(S.from,S.to);
+  if(q)R=R.filter(e=>[e.u,e.id,ST[e.type][0],PLANS[e.plan],STORE[e.pf]].join(' ').toLocaleLowerCase('tr').includes(q));
+  const k=S.sk,d=S.sd;
+  return R.slice().sort((a,b)=>{const A=val(a,k),B=val(b,k);return (typeof A==='number'?A-B:String(A).localeCompare(String(B),'tr'))*d||tkey(b)-tkey(a)});
+}
+const badge=t=>`<span class="badge b-${ST[t][1]}"><i aria-hidden="true">${ST[t][2]}</i>${ST[t][0]}</span>`;
+function renderTable(){
+  $('#thead').innerHTML=COLS.map(c=>`<th class="${c.r?'r':''}"${S.sk===c.k?` aria-sort="${S.sd>0?'ascending':'descending'}"`:''}><button type="button" data-k="${c.k}">${c.t}<span aria-hidden="true">${S.sk===c.k?(S.sd>0?'↑':'↓'):''}</span></button></th>`).join('');
+  const tb=$('#tbody'),pg=$('#pager');
+  if(S.view==='loading'){tb.innerHTML=Array.from({length:6},()=>`<tr>${COLS.map(()=>'<td><div class="skel" style="height:14px"></div></td>').join('')}</tr>`).join('');pg.innerHTML='';return}
+  const R=tableRows();
+  const total=R.length,pages=Math.max(1,Math.ceil(total/PAGE));S.page=Math.min(S.page,pages-1);
+  if(!total){
+    const none=!ev.length;
+    tb.innerHTML=`<tr><td colspan="${COLS.length}" style="white-space:normal"><div class="empty"><b>${none?'Henüz satış olayı yok':'Sonuç bulunamadı'}</b>${none?'İlk deneme ya da satın alma geldiğinde burada görünür.':S.q?'Aramayı değiştir ya da temizle.':'Bu tarih aralığı ve filtrelerle olay yok.'}${none?'':'<br><button class="btn" type="button" data-clear style="margin-top:12px">Filtreleri temizle</button>'}</div></td></tr>`;pg.innerHTML='';return}
+  if(!QUIET&&!RM){tb.classList.remove('rows');void tb.offsetWidth;tb.classList.add('rows')}else tb.classList.remove('rows');
+  tb.innerHTML=R.slice(S.page*PAGE,S.page*PAGE+PAGE).map((e,ri)=>`<tr style="--i:${ri}" tabindex="0" data-id="${esc(e.id)}"><td>${esc(dshort(e.d))} <span class="mono">${hm(e)}</span></td><td>${esc(e.u)}</td><td>${badge(e.type)}</td><td>${esc(PLANS[e.plan])}</td><td>${esc(STORE[e.pf])}</td><td class="r">${e.raw?esc(money(e)):'<span class="mono">—</span>'}</td></tr>`).join('');
+  pg.innerHTML=`<span>${num(total)} olay · ${num(S.page*PAGE+1)}–${num(Math.min(total,(S.page+1)*PAGE))}</span><span style="display:flex;gap:8px"><button class="btn" type="button" data-pg="-1" ${S.page?'':'disabled'}>Önceki</button><button class="btn" type="button" data-pg="1" ${S.page<pages-1?'':'disabled'}>Sonraki</button></span>`;
+}
+
+// ---- Uygulama bölümü (admin_stats) ----
+function renderApp(){
+  const u=$('#users');
+  if(S.view==='loading'||!APP){u.innerHTML=[0,1,2,3].map(()=>'<div class="card"><div class="skel" style="height:14px;width:50%"></div><div class="skel" style="height:26px;width:60%;margin-top:12px"></div></div>').join('');$('#hard').innerHTML='';$('#qual').innerHTML='';return}
+  const a=APP.users||{},r=APP.retention||{};
+  const c=(i,t,v,s)=>`<div class="card" style="--i:${7+i}"><div class="kt"><span>${t}</span></div><div class="kv">${v}</div><div class="kd">${s}</div></div>`;
+  u.innerHTML=c(0,'Toplam hesap',num(a.total),`son 7 gün +${num(a.new_7d)} · 30 gün +${num(a.new_30d)}`)+
+    c(1,'Bugün aktif',num(a.active_1d),`7 gün ${num(a.active_7d)} · 30 gün ${num(a.active_30d)}`)+
+    c(2,'Bildirim açık',num(a.notify_on),'günlük hatırlatma')+
+    `<div class="card" style="--i:10"><div class="kt"><span>Geri dönüş</span></div>${[['1. gün',r.d1],['7. gün',r.d7],['30. gün',r.d30]].map(([k,v])=>`<div class="ret"><div><span>${k}</span><b>${v==null?'veri yok':'%'+v}</b></div><div class="tbar"><i data-w="${v||0}%" style="width:${v||0}%"></i></div></div>`).join('')}</div>`;
+  growBars(u);
+  const W=window.WORDS||{},hard=(APP.learning&&APP.learning.hardest)||[];
+  $('#hard').innerHTML=hard.length?hard.map((h,i)=>`<li><span class="n">${i+1}</span><span>${esc(W[h.word_id]??h.word_id)}</span><span class="c">${num(h.again)}</span></li>`).join(''):'<li><span></span><span class="c">Henüz veri yok</span><span></span></li>';
+  const q=APP.quality||{top_errors:[],top_reported:[]};
+  const row=(t,n)=>`<li><span></span><span>${t}</span><span class="c">${n}</span></li>`;
+  $('#qual').innerHTML=`<li class="title">Uygulama hataları · ${num(q.errors_7d)}</li>`+((q.top_errors||[]).map(e=>row(esc(e.message),num(e.n))).join('')||row('Hata yok',''))+
+    `<li class="title">Kelime bildirimleri · ${num(q.word_reports_7d)}</li>`+((q.top_reported||[]).map(w=>row(esc(W[w.word_id]??w.word_id),num(w.n))).join('')||row('Bildirim yok',''));
+}
+
+// ---- Genel çizim ----
+let ERR='';
+function render(){
+  const days=S.to-S.from+1;
+  $('#from').value=iso(S.from);$('#to').value=iso(S.to);
+  for(const b of document.querySelectorAll('#presets button'))b.setAttribute('aria-pressed',String(S.to===N-1&&days===+b.dataset.p));
+  $('#plan').value=S.plan;$('#pf').value=S.pf;
+  $('#errbox').innerHTML=S.view==='error'?`<div class="err" role="alert"><b>Veriler alınamadı</b>${esc(ERR||'Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.')}<br><button class="btn" type="button" id="retry">Tekrar dene</button></div>`:'';
+  const hideMain=S.view==='error';
+  for(const id of ['#kpis','#midsec','#tblsec'])$(id).hidden=hideMain;
+  if(hideMain){$('#headline').textContent='Veriler alınamadı';renderApp();return}
+  const cur=stats(S.from,S.to),prev=stats(S.from-days,S.from-1);
+  if(S.view!=='loading'){
+    LD={f:S.from,cur:Array(days).fill(0),prev:Array.from({length:days},(_,i)=>S.from-days+i>=0?0:null)};
+    for(const e of cur.E)LD.cur[e.d-S.from]+=e.amt;
+    if(prev)for(const e of prev.E)LD.prev[e.d-(S.from-days)]+=e.amt;
+    const tg=T.rev/30*days,r=tg?cur.rev/tg:0;
+    $('#headline').textContent=!ev.length?'Henüz satış yok':!cur.n?'Bu aralıkta veri yok':tg?`Son ${days} günde gelir ${tl(cur.rev)}, hedefin %${Math.round(Math.abs(r-1)*100)} ${r>=1?'üstünde':'altında'}`:`Son ${days} günde gelir ${tl(cur.rev)}`;
+  }
+  renderKpis(cur.n?cur:null,cur.n?prev:null,days);
+  animLine=S.view==='ok';drawLine();renderBars();renderTable();renderApp();
+}
+
+// ---- Veri yükleme ----
+let busy=false;
+async function load(quiet=false){
+  if(busy)return;busy=true;QUIET=quiet;
+  if(!quiet){S.view='loading';render()}
+  try{
+    if(DEMO){
+      await new Promise(r=>setTimeout(r,500));
+      if(S.preview==='loading'){busy=false;return}
+      if(S.preview==='error'){ERR='Sunucuya ulaşılamadı. (Önizleme)';throw new Error('demo')}
+      ev=S.preview==='empty'?[]:demoEvents();APP=demoApp();
+    }else{
+      const [a,b]=await Promise.all([sb.rpc('admin_events',{days:N}),sb.rpc('admin_stats',{days:Math.min(180,Math.max(7,S.to-S.from+1))})]);
+      const e=a.error||b.error;
+      if(e){ERR=/not admin/.test(e.message)?'Bu hesap admin değil.':/admin_events|function/.test(e.message)?'Sunucuda panel güncellemesi eksik: Supabase SQL Editor\'da 0014_panel_events.sql dosyasını çalıştır.':'Hata: '+e.message;throw e}
+      ev=(a.data||[]).map(fromServer).filter(x=>x.d>=0&&x.d<N);APP=b.data;
+    }
+    ev.sort((x,y)=>tkey(y)-tkey(x));
+    byUser={};for(const e of ev)(byUser[e.u]||(byUser[e.u]=[])).push(e);
+    S.view='ok';
+    $('#stamp').textContent='Son güncelleme: '+new Date().toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  }catch{S.view='error'}
+  busy=false;render();QUIET=false;
+}
+
+// ---- Etkileşimler ----
+const setRange=(f,t)=>{S.from=Math.max(0,Math.min(f,N-1));S.to=Math.max(S.from,Math.min(t,N-1));S.page=0;render()};
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setRange(N-(+b.dataset.p),N-1)});
+$('#from').min=$('#to').min=iso(0);$('#from').max=$('#to').max=iso(N-1);
+$('#from').addEventListener('change',e=>{if(e.target.value)setRange(fromIso(e.target.value),Math.max(S.to,fromIso(e.target.value)))});
+$('#to').addEventListener('change',e=>{if(e.target.value)setRange(Math.min(S.from,fromIso(e.target.value)),fromIso(e.target.value))});
+$('#plan').innerHTML+=Object.entries(PLANS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('#pf').addEventListener('change',e=>{S.pf=e.target.value;S.page=0;render()});
+$('#plan').addEventListener('change',e=>{S.plan=e.target.value;S.page=0;render()});
+$('#bars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)return;S.plan=S.plan===b.dataset.k?'all':b.dataset.k;S.page=0;render()});
+let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;S.page=0;renderTable()},150)});
+$('#thead').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;S.sd=S.sk===k?-S.sd:(k==='d'||k==='amt'?-1:1);S.sk=k;S.page=0;renderTable()});
+$('#tblsec').addEventListener('click',e=>{
+  const p=e.target.closest('[data-pg]');if(p){S.page+=+p.dataset.pg;renderTable();$('#tbl').scrollIntoView({block:'nearest'});return}
+  if(e.target.closest('[data-clear]')){S.q='';$('#q').value='';S.pf='all';S.plan='all';setRange(N-30,N-1);return}
+  const tr=e.target.closest('tr[data-id]');if(tr)openDrawer(tr.dataset.id,tr);
+});
+$('#tbody').addEventListener('keydown',e=>{const tr=e.target.closest('tr[data-id]');if(tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDrawer(tr.dataset.id,tr)}});
+$('#refresh').addEventListener('click',()=>load());
+document.addEventListener('click',e=>{if(e.target.id==='retry'){if(DEMO){S.preview='ok';$('#demo').value='ok'}load()}});
+$('#demo').addEventListener('change',e=>{S.preview=e.target.value;load()});
+$('#logout').addEventListener('click',async()=>{try{await sb?.auth.signOut()}catch{}location.reload()});
+
+// ---- Detay çekmecesi ----
+let lastFocus=null;
+function openDrawer(id,from){
+  const e=ev.find(x=>x.id===id);if(!e)return;lastFocus=from;
+  const h=(byUser[e.u]||[]).slice().sort((a,b)=>tkey(a)-tkey(b));
+  const paid=h.reduce((s,x)=>s+x.amt,0);
+  $('#dbody').innerHTML=`${badge(e.type)}<div class="amt">${e.raw?esc(money(e)):'Tutar yok'}</div>
+  <dl><dt>Olay no</dt><dd>${esc(e.id)}</dd><dt>Tarih</dt><dd>${esc(dlong(e.d))}, ${hm(e)}</dd><dt>Kullanıcı kodu</dt><dd>${esc(e.u)}</dd><dt>Plan</dt><dd>${esc(PLANS[e.plan])}</dd><dt>Mağaza</dt><dd>${esc(STORE[e.pf])}</dd><dt>Bu kullanıcının toplam ödemesi</dt><dd>${tl2(paid)}</dd></dl>
+  <h2>Kullanıcının geçmişi</h2><ul class="hist">${h.map((x,hi)=>`<li style="--i:${hi}">${badge(x.type)}<small>${esc(dlong(x.d))}, ${hm(x)}${x.raw?' · '+esc(money(x)):''}</small></li>`).join('')}</ul>`;
+  $('#scrim').hidden=false;const d=$('#drawer');d.setAttribute('aria-hidden','false');requestAnimationFrame(()=>d.classList.add('on'));$('#dclose').focus();
+}
+function closeDrawer(){const d=$('#drawer');if(!d.classList.contains('on'))return;d.classList.remove('on');d.setAttribute('aria-hidden','true');$('#scrim').hidden=true;lastFocus?.focus?.()}
+$('#dclose').addEventListener('click',closeDrawer);
+$('#scrim').addEventListener('click',()=>{closeDrawer();closeTargets()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeTargets()}});
+
+// ---- Hedefler penceresi ----
+function openTargets(){for(const k of Object.keys(TDEF))$('#t_'+k).value=T[k];$('#scrim').hidden=false;$('#tgbox').hidden=false;$('#t_rev').focus()}
+function closeTargets(){if($('#tgbox').hidden)return;$('#tgbox').hidden=true;if(!$('#drawer').classList.contains('on'))$('#scrim').hidden=true;$('#targetsBtn').focus()}
+$('#targetsBtn').addEventListener('click',openTargets);$('#tgclose').addEventListener('click',closeTargets);
+$('#tgform').addEventListener('submit',e=>{e.preventDefault();for(const k of Object.keys(TDEF)){const v=parseFloat($('#t_'+k).value);T[k]=isFinite(v)&&v>=0?v:TDEF[k]}LS.set('kp_targets',JSON.stringify(T));closeTargets();render()});
+
+// ---- CSV ----
+$('#csv').addEventListener('click',()=>{
+  const R=S.view==='ok'?tableRows():[];
+  const q=v=>{const s=String(v);return /[",;\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  const lines=[['Tarih','Saat','Olay no','Kullanıcı kodu','Olay','Plan','Mağaza','Tutar','Para birimi'].join(';'),...R.map(e=>[iso(e.d),hm(e),e.id,e.u,ST[e.type][0],PLANS[e.plan],STORE[e.pf],e.raw.toFixed(2).replace('.',','),e.cur||'TRY'].map(q).join(';'))];
+  const url=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=`kelimo-olaylar-${iso(S.from)}_${iso(S.to)}.csv`;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+});
+
+// ---- Açılış ve giriş ----
+function showApp(){
+  $('#login').hidden=true;$('#app').hidden=false;load();
+  // Açıkken dakikada bir sessizce yenilenir; sekmeye dönünce de
+  setInterval(()=>{if(!document.hidden&&S.view==='ok')load(true)},60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.view==='ok')load(true)});
+}
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();$('#err').textContent='';const go=$('#go');go.disabled=true;go.textContent='Giriş yapılıyor…';
+  LS.set('kp_url',$('#url').value.trim());LS.set('kp_key',$('#key').value.trim());
+  sb=supabase.createClient($('#url').value.trim(),$('#key').value.trim());
+  const {error}=await sb.auth.signInWithPassword({email:$('#email').value,password:$('#pass').value});
+  go.disabled=false;go.textContent='Giriş yap';
+  if(error){$('#err').textContent=/Invalid login/.test(error.message)?'E-posta ya da şifre yanlış.':'Giriş olmadı: '+error.message;sb=null;return}
+  showApp();
+});
+(async()=>{
+  if(DEMO){$('#demoState').hidden=false;$('#logout').hidden=true;$('#foot').textContent='Örnek veri · Tutarlar KDV dahil brüttür, mağaza komisyonu düşülmemiştir.';showApp();return}
+  const url=LS.get('kp_url')||'https://ycftjerurdihdapzlwrz.supabase.co',key=LS.get('kp_key')||'sb_publishable_Jcx6cxpwYz2E2DE0-ZG50w_WVfn1Vdd';
+  $('#url').value=url;$('#key').value=key;$('#url').hidden=true;$('#key').hidden=true;
+  if(window.supabase){
+    sb=supabase.createClient(url,key);
+    try{const {data}=await sb.auth.getSession();if(data.session)return showApp()}catch{}
+  }else $('#err').textContent='Bağlantı kütüphanesi yüklenemedi. İnterneti kontrol edip sayfayı yenile.';
+  $('#login').hidden=false;
 })();
+}
 </script>
 </body>
 </html>
